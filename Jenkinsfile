@@ -44,7 +44,7 @@ pipeline {
 
   stages {
     stage('Build & Push Python Image') {
- (adding files)
+
       steps {
         script {
           def shortSha = sh(script: 'git rev-parse --short HEAD', returnStdout: true).trim()
@@ -63,7 +63,7 @@ pipeline {
             REGISTRY_HOST="${IMAGE_REPO%%/*}"
             echo "$REG_PASS" | docker login "$REGISTRY_HOST" -u "$REG_USER" --password-stdin
             docker build --pull -t "$IMAGE_TAG" .
-  (adding files)
+
             docker push "$IMAGE_TAG"
           '''
         }
@@ -74,7 +74,7 @@ pipeline {
     stage('Deploy to GKE') {
 
     stage('Deploy Python App to GKE') {
-  (adding files)
+
       steps {
         withCredentials([file(credentialsId: 'gke-kubeconfig', variable: 'KUBECONFIG')]) {
           sh '''
@@ -98,7 +98,7 @@ pipeline {
         REGISTRY_HOST="${IMAGE_REPO%%/*}"
         docker logout "$REGISTRY_HOST" || true
       '''
-  
+
     }
   }
 }
