@@ -56,7 +56,7 @@ pipeline {
           passwordVariable: 'REG_PASS'
         )]) {
           sh '''
- 
+
             echo "$REG_PASS" | docker login -u "$REG_USER" --password-stdin
             docker build -t "$IMAGE_TAG" .
 
@@ -98,7 +98,7 @@ pipeline {
         REGISTRY_HOST="${IMAGE_REPO%%/*}"
         docker logout "$REGISTRY_HOST" || true
       '''
-  (adding files)
+  
     }
   }
 }
