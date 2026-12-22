@@ -12,7 +12,7 @@ pipeline {
     // Docker Hub: 'docker.io/sayogitasahoo2/python-app'
     // JFrog Artifactory: '<HOST>/<DOCKER_REPO>/python-app'
     // Google Artifact Registry: '<REGION>-docker.pkg.dev/<GCP_PROJECT_ID>/<REPO>/python-app'
-    IMAGE_REPO    = 'docker.io/sayogitasahoo2/python-app'
+    IMAGE_REPO = 'docker.io/sayogita/python-app'
     K8S_NAMESPACE = 'jenkins-deploy'
     DEPLOYMENT    = 'python-app'
     CONTAINER     = 'python-app'
